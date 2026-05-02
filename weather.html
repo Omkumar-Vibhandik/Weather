@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Weather & Nature Dashboard (Free)</title>
+
+    <!-- Iconify: free icon provider (loads many icon sets incl. weather icons) -->
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+
+    <link rel="stylesheet" href="weather.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">🌿</div>
+          <div>
+            <h1>Weather & Nature</h1>
+            <p class="subtitle">
+              Free • 5-day forecast • AQI • Smart summaries
+            </p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="themeToggle" class="btn icon" title="Toggle theme">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- Search card -->
+        <section class="card search-card">
+          <div class="search-row">
+            <input
+              id="cityInput"
+              type="text"
+              placeholder="Enter city name (e.g., Paris) or coordinates: lat,lon"
+              aria-label="City name or coordinates"
+            />
+            <button id="searchBtn" class="btn">Search</button>
+            <button id="detectBtn" class="btn alt">Use my location</button>
+          </div>
+          <div id="recentSearches" class="recent"></div>
+        </section>
+
+        <!-- Grid: Current | Forecast | AQI | AI News -->
+        <section class="grid">
+          <!-- Current weather (left) -->
+          <div id="currentCard" class="card hover-slide current-card">
+            <div id="currentInner" class="current-inner">
+              <div class="placeholder">
+                Search a city or use auto-detect to see weather.
+              </div>
+            </div>
+          </div>
+
+          <!-- AQI (right of current) -->
+          <div id="aqiCard" class="card hover-slide aqi-card">
+            <h3>Air Quality</h3>
+            <div id="aqiContent" class="aqi-content">—</div>
+          </div>
+
+          <!-- Forecast below current + AQI: horizontal list of days -->
+          <div id="forecastCard" class="card hover-slide forecast-card">
+            <h3>5-Day Forecast</h3>
+            <div id="forecastList" class="forecast-list"></div>
+          </div>
+
+          <!-- News / AI summaries below the forecast -->
+          <div id="aiCard" class="card hover-slide ai-card">
+            <h3>Smart Weather & Nature News</h3>
+            <div id="aiContent" class="ai-content">
+              AI-like summaries appear here (no paid API). Use the refresh
+              button to regenerate.
+            </div>
+            <div class="ai-actions">
+              <button id="refreshAi" class="btn small">Refresh summary</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>
+            © <strong>Weather & Nature</strong> — free data from Open-Meteo •
+            Design: modern + minimal
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="weather.js"></script>
+  </body>
+</html>
